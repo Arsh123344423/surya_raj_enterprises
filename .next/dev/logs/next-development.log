@@ -1,0 +1,32 @@
+{"timestamp":"00:00:00.813","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:05.301","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:00:07.285","source":"Server","level":"ERROR","message":"⨯ \"internal image response failed for\" \"/images/fire_extinguisher_cutout.png\" 404"}
+{"timestamp":"00:00:07.288","source":"Server","level":"ERROR","message":"⨯ \"internal image response failed for\" \"/images/water_deluge.jpg\" 404"}
+{"timestamp":"00:00:07.325","source":"Server","level":"ERROR","message":"Error: \"url\" parameter is valid but internal response is invalid"}
+{"timestamp":"00:00:07.331","source":"Server","level":"ERROR","message":"Error: \"url\" parameter is valid but internal response is invalid"}
+{"timestamp":"00:00:43.602","source":"Server","level":"LOG","message":"✓ Compiled in 277ms"}
+{"timestamp":"00:02:46.934","source":"Server","level":"LOG","message":"✓ Compiled in 97ms"}
+{"timestamp":"00:02:53.988","source":"Server","level":"LOG","message":"✓ Compiled in 84ms"}
+{"timestamp":"00:08:59.462","source":"Server","level":"LOG","message":"✓ Compiled in 261ms"}
+{"timestamp":"00:09:24.299","source":"Server","level":"LOG","message":"✓ Compiled in 215ms"}
+{"timestamp":"00:09:44.621","source":"Server","level":"LOG","message":"✓ Compiled in 125ms"}
+{"timestamp":"00:10:08.559","source":"Browser","level":"ERROR","message":"Each child in a list should have a unique \"key\" prop.\n\nCheck the render method of `CardNav`. See https://react.dev/link/warning-keys for more information. \n    at Set.forEach (<anonymous>) (<anonymous>)"}
+{"timestamp":"00:10:08.561","source":"Server","level":"ERROR","message":"[browser] \"Each child in a list should have a unique \\\"key\\\" prop.\\n\\nCheck the render method of `CardNav`. See https://react.dev/link/warning-keys for more information.\" \"\\n\\u001b[31m    at Set.forEach (<anonymous>)\\u001b[39m\" \"\\u001b[2m(<anonymous>)\\u001b[22m\""}
+{"timestamp":"00:10:21.770","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:23:15.207","source":"Server","level":"LOG","message":"✓ Compiled in 696ms"}
+{"timestamp":"00:23:43.206","source":"Server","level":"LOG","message":"✓ Compiled in 541ms"}
+{"timestamp":"00:24:11.631","source":"Server","level":"LOG","message":"✓ Compiled in 190ms"}
+{"timestamp":"00:25:08.430","source":"Server","level":"LOG","message":"✓ Compiled in 173ms"}
+{"timestamp":"00:25:41.376","source":"Server","level":"LOG","message":"✓ Compiled in 274ms"}
+{"timestamp":"00:31:25.377","source":"Browser","level":"ERROR","message":"Cannot update a component (`Router`) while rendering a different component (`Home`). To locate the bad setState() call inside `Home`, follow the stack trace as described in https://react.dev/link/setstate-in-render \n    at Home.useCallback[navigateTo] (src/app/page.tsx:40:24)\n    at Home (src/app/page.tsx:21:49)\n  \u001b[90m38 |\u001b[0m       lockUntilRef.current = now + \u001b[33mTRANSITION_LOCK_MS\u001b[0m;\n  \u001b[90m39 |\u001b[0m       \u001b[36mif\u001b[0m (\u001b[36mtypeof\u001b[0m window !== \u001b[32m\"undefined\"\u001b[0m) {\n\u001b[31m\u001b[1m>\u001b[0m \u001b[90m40 |\u001b[0m         window.history.replaceState(\u001b[36mnull\u001b[0m, \u001b[32m\"\"\u001b[0m, \u001b[33mPAGE_HASHES\u001b[0m[target]);\n  \u001b[90m   |\u001b[0m                        \u001b[31m\u001b[1m^\u001b[0m\n  \u001b[90m41 |\u001b[0m       }\n  \u001b[90m42 |\u001b[0m       \u001b[36mreturn\u001b[0m target;\n  \u001b[90m43 |\u001b[0m     }); (src/app/page.tsx:40:24)"}
+{"timestamp":"00:31:25.378","source":"Server","level":"ERROR","message":"[browser] \"Cannot update a component (`Router`) while rendering a different component (`Home`). To locate the bad setState() call inside `Home`, follow the stack trace as described in https://react.dev/link/setstate-in-render\" \"\\n\\u001b[31m    at Home.useCallback[navigateTo] (src/app/page.tsx:40:24)\\n    at Home (src/app/page.tsx:21:49)\\u001b[39m\\n  \\u001b[90m38 |\\u001b[0m       lockUntilRef.current = now + \\u001b[33mTRANSITION_LOCK_MS\\u001b[0m;\\n  \\u001b[90m39 |\\u001b[0m       \\u001b[36mif\\u001b[0m (\\u001b[36mtypeof\\u001b[0m window !== \\u001b[32m\\\"undefined\\\"\\u001b[0m) {\\n\\u001b[31m\\u001b[1m>\\u001b[0m \\u001b[90m40 |\\u001b[0m         window.history.replaceState(\\u001b[36mnull\\u001b[0m, \\u001b[32m\\\"\\\"\\u001b[0m, \\u001b[33mPAGE_HASHES\\u001b[0m[target]);\\n  \\u001b[90m   |\\u001b[0m                        \\u001b[31m\\u001b[1m^\\u001b[0m\\n  \\u001b[90m41 |\\u001b[0m       }\\n  \\u001b[90m42 |\\u001b[0m       \\u001b[36mreturn\\u001b[0m target;\\n  \\u001b[90m43 |\\u001b[0m     });\" \"\\u001b[2m(src/app/page.tsx:40:24)\\u001b[22m\""}
+{"timestamp":"00:35:05.173","source":"Server","level":"LOG","message":"✓ Compiled in 399ms"}
+{"timestamp":"00:35:38.426","source":"Server","level":"LOG","message":"✓ Compiled in 177ms"}
+{"timestamp":"00:36:21.494","source":"Server","level":"LOG","message":"✓ Compiled in 185ms"}
+{"timestamp":"00:36:36.378","source":"Server","level":"LOG","message":"✓ Compiled in 164ms"}
+{"timestamp":"00:43:34.072","source":"Server","level":"LOG","message":"✓ Compiled in 289ms"}
+{"timestamp":"00:44:15.447","source":"Server","level":"LOG","message":"✓ Compiled in 100ms"}
+{"timestamp":"00:49:43.436","source":"Server","level":"LOG","message":"✓ Compiled in 91ms"}
+{"timestamp":"00:57:13.525","source":"Server","level":"LOG","message":"✓ Compiled in 316ms"}
+{"timestamp":"00:57:44.789","source":"Server","level":"LOG","message":"✓ Compiled in 247ms"}
+{"timestamp":"00:58:00.803","source":"Server","level":"LOG","message":"✓ Compiled in 131ms"}

@@ -1,0 +1,466 @@
+@import "tailwindcss";
+
+/* ============================================================
+   SURYARAJ FIRE SAFETY ENTERPRISES — UNSLOPPED LOGO SYSTEM
+   Ramp tinted toward the Suryaraj shield charcoal (#12171B)
+   and cream seal (#F3EAD2), with logo flame vermilion (#D45227)
+   as the single primary accent and solar gold (#EBB93D) used
+   strictly for active state & certification markers.
+   One easing curve: cubic-bezier(0.22, 1, 0.36, 1).
+   ============================================================ */
+:root {
+  --bg-deep: #0d1114;
+  --bg-page: #12171b;
+  --bg-card: #181f25;
+  --bg-raised: #212a32;
+
+  --text-primary: #f3ead2;
+  --text-secondary: #b4ac9b;
+  --text-muted: #8a8376;
+
+  --hairline: rgba(243, 234, 210, 0.09);
+  --hairline-strong: rgba(243, 234, 210, 0.18);
+
+  --accent: #d45227;
+  --accent-hover: #c2471f;
+  --accent-ink: #fbf6e8;
+  --solar: #ebb93d;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --font-display: var(--font-display, "Archivo", system-ui, sans-serif);
+  --font-sans: var(--font-sans, "Onest", system-ui, sans-serif);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.48;
+    overscroll-behavior: none;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--solar);
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================
+   DESKTOP 3-PAGE STORY STAGE (>= 1024px & >= 680px tall)
+   ============================================================ */
+.story-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-page);
+}
+
+.plate-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.story-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 720ms var(--ease),
+    transform 960ms var(--ease);
+  will-change: opacity, transform;
+}
+
+.story-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-plate.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.story-plate.is-past {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+.story-plate.is-future {
+  opacity: 0;
+  transform: scale(1.06);
+}
+
+.story-stage.is-pre .story-plate-hero {
+  transform: scale(1.14);
+  opacity: 0.6;
+}
+
+/* Tinted Slate Scrims */
+.stage-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: background 640ms var(--ease);
+}
+
+.stage-scrim[data-page="0"] {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(13, 17, 20, 0.94) 0%,
+      rgba(13, 17, 20, 0.84) 42%,
+      rgba(13, 17, 20, 0.44) 70%,
+      rgba(13, 17, 20, 0.2) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(13, 17, 20, 0.68) 0%,
+      rgba(13, 17, 20, 0.12) 22%,
+      rgba(13, 17, 20, 0.12) 72%,
+      rgba(13, 17, 20, 0.92) 100%
+    );
+}
+
+.stage-scrim[data-page="1"] {
+  background: linear-gradient(
+    90deg,
+    rgba(18, 23, 27, 0.96) 0%,
+    rgba(18, 23, 27, 0.92) 48%,
+    rgba(18, 23, 27, 0.86) 100%
+  );
+}
+
+.stage-scrim[data-page="2"] {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 23, 27, 0.91) 0%,
+    rgba(18, 23, 27, 0.89) 50%,
+    rgba(13, 17, 20, 0.97) 100%
+  );
+}
+
+/* ============================================================
+   TYPOGRAPHY & MASKED REVEAL
+   ============================================================ */
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 108;
+  font-stretch: 108%;
+}
+
+.mask-clip {
+  overflow: hidden;
+  display: block;
+}
+
+.mask-line {
+  display: block;
+  transform: translateY(0);
+  opacity: 1;
+  transition:
+    transform 460ms var(--ease),
+    opacity 380ms var(--ease);
+}
+
+.story-stage.is-pre .mask-line {
+  transform: translateY(104%);
+  opacity: 0;
+}
+
+/* ============================================================
+   PAGE PANELS (DESKTOP LOCKED STAGE)
+   ============================================================ */
+.page-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 380ms var(--ease),
+    transform 460ms var(--ease);
+  will-change: opacity, transform;
+}
+
+.page-panel.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.page-panel.is-above {
+  opacity: 0;
+  transform: translateY(-16px);
+  pointer-events: none;
+}
+
+.page-panel.is-below {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+.page-panel-scroll {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(243, 234, 210, 0.18) transparent;
+}
+
+.page-panel-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.page-panel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(243, 234, 210, 0.18);
+  border-radius: 9999px;
+}
+
+/* Quiet architectural floor wordmark on Page 1 */
+.hero-watermark-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 56px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  user-select: none;
+}
+
+.hero-watermark {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 122;
+  font-stretch: 122%;
+  font-weight: 600;
+  font-size: clamp(48px, 13.5vw, 200px);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(243, 234, 210, 0.045);
+  margin-left: -0.02em;
+  display: flex;
+}
+
+.hero-watermark-letter {
+  display: inline-block;
+  transition:
+    opacity 420ms var(--ease),
+    transform 460ms var(--ease);
+}
+
+.story-stage.is-pre .hero-watermark-letter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* ============================================================
+   CONTROLS (NO GLOWS, NO GRADIENTS — DEPTH VIA HAIRLINES)
+   ============================================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease),
+    transform 140ms var(--ease);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background-color: var(--bg-raised);
+  color: var(--text-primary);
+  border: 1px solid var(--hairline-strong);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease),
+    border-color 160ms var(--ease),
+    transform 140ms var(--ease);
+}
+
+.btn-secondary:hover {
+  background-color: #29343d;
+  border-color: rgba(243, 234, 210, 0.28);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+.equip-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  transition:
+    background-color 180ms var(--ease),
+    border-color 180ms var(--ease);
+}
+
+.equip-card:hover {
+  background-color: #1d252c;
+  border-color: var(--hairline-strong);
+}
+
+/* ============================================================
+   MOBILE, TABLET & COMPACT HEIGHT: NATIVE SCROLLABLE 3-PAGE FLOW
+   Zero touch hijacking, zero trapped scroll, crisp legibility.
+   ============================================================ */
+@media (max-width: 1023px), (max-height: 679px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    scroll-padding-top: 64px;
+  }
+
+  .story-stage {
+    position: relative;
+    inset: auto;
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: visible;
+  }
+
+  .stage-scrim[data-page="0"] {
+    background: linear-gradient(
+      180deg,
+      rgba(13, 17, 20, 0.84) 0%,
+      rgba(13, 17, 20, 0.72) 45%,
+      rgba(13, 17, 20, 0.95) 100%
+    );
+  }
+
+  .page-panel,
+  .page-panel.is-active,
+  .page-panel.is-above,
+  .page-panel.is-below {
+    position: relative;
+    inset: auto;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    overflow: visible;
+    transition: none;
+  }
+
+  #hero.page-panel {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #equipment.page-panel {
+    border-top: 1px solid var(--hairline);
+  }
+
+  #footer.page-panel {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .hero-watermark-wrap {
+    bottom: 16px;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION SUPPORT
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+  .story-plate,
+  .page-panel,
+  .mask-line,
+  .hero-watermark-letter,
+  .btn-primary,
+  .btn-secondary,
+  .equip-card {
+    transition-duration: 0.01ms !important;
+  }
+  .story-stage.is-pre .mask-line,
+  .story-stage.is-pre .hero-watermark-letter {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

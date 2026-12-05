@@ -1,0 +1,180 @@
+/* Dimwit-style navbar: floating cream bar, menu left, wordmark centered,
+   split yellow CTA right. Palette: #FFFAE7 / #010101 / #F5EEA4.
+   KB Pitch, Maison Neue, GT Alpina are paid fonts; fallbacks are set below. */
+
+:root {
+  --nav-bg: #fffae7;
+  --nav-ink: #010101;
+  --nav-accent: #f5eea4;
+  --nav-accent-deep: #ebe48a;
+  --nav-rule: rgba(1, 1, 1, 0.14);
+
+  --font-display: "GT Alpina", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: "Maison Neue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-label: "KB Pitch", "Maison Neue", "Helvetica Neue", Arial, sans-serif;
+}
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: calc(0.5rem + env(safe-area-inset-top, 0px)) 0.5rem 0;
+  color: var(--nav-ink);
+}
+
+.nav-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 4rem;
+  padding: 0 1.25rem;
+  background: var(--nav-bg);
+  border-radius: 0.75rem;
+}
+
+/* Menu button */
+.nav-menu-btn {
+  justify-self: start;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-left: -0.5rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0.5rem;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Logo */
+.nav-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav-logo-mark {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--nav-ink);
+}
+
+.nav-logo-mark svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.nav-logo-name {
+  font-family: var(--font-body);
+  font-size: 1.625rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+/* CTA: two-cell block, like the cart counter */
+.nav-cta {
+  justify-self: end;
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 0.25rem;
+  overflow: hidden;
+  color: var(--nav-ink);
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: var(--nav-accent);
+}
+
+.nav-cta-label,
+.nav-cta-icon {
+  display: grid;
+  place-items: center;
+  padding: 0.625rem 0.75rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-cta-icon {
+  background: var(--nav-accent-deep);
+  padding-inline: 0.875rem;
+}
+
+.nav-cta:hover .nav-cta-label,
+.nav-cta:hover .nav-cta-icon,
+.nav-cta:focus-visible .nav-cta-label,
+.nav-cta:focus-visible .nav-cta-icon {
+  background: var(--nav-ink);
+  color: var(--nav-bg);
+}
+
+/* Menu panel */
+.nav-links {
+  margin-top: 0.5rem;
+  padding: 0.75rem 1.25rem 1.25rem;
+  background: var(--nav-bg);
+  border-radius: 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-links[hidden] {
+  display: none;
+}
+
+.nav-link {
+  padding: 0.75rem 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  line-height: 1.15;
+  color: var(--nav-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--nav-rule);
+}
+
+.nav-link:last-child {
+  border-bottom: 0;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+.nav-menu-btn:focus-visible,
+.nav-logo:focus-visible,
+.nav-link:focus-visible,
+.nav-cta:focus-visible {
+  outline: 2px solid var(--nav-ink);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .nav-logo-mark {
+    display: none;
+  }
+  .nav-logo-name {
+    font-size: 1.375rem;
+  }
+  .nav-cta-label {
+    padding-inline: 0.5rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-cta-label,
+  .nav-cta-icon {
+    transition: none;
+  }
+}
